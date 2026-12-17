@@ -1,0 +1,337 @@
+---
+layout: default
+---
+<div class="post">
+  <header class="post-header">
+    <h1 class="post-title">
+      {{ page.title }}
+      {% if page.cv_pdf %}
+        <a
+          {% if page.cv_pdf contains '://' %}
+            href="{{ page.cv_pdf }}"
+          {% else %}
+            href="{{ page.cv_pdf | relative_url }}"
+          {% endif %}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="float-right"
+          title="Download CV (PDF)"
+          aria-label="Download CV (PDF)"
+        >
+          <i class="fa-solid fa-file-pdf"></i>
+        </a>
+      {% endif %}
+    </h1>
+    {% if page.description %}
+      <p class="post-description">{{ page.description }}</p>
+    {% endif %}
+  </header>
+
+  <article>
+    <div class="cv">
+      {% assign cv_data = site.data.cv.cv %}
+
+      <!-- Contact Information -->
+      <a class="anchor" id="contact-information"></a>
+      <div class="card mt-3 p-3">
+        <h3 class="card-title font-weight-medium">Contact Information</h3>
+        <table class="table table-cv table-sm table-borderless">
+          {% if cv_data.name %}
+            <tr>
+              <td class="p-1 pr-2 font-weight-bold"><b>Name</b></td>
+              <td class="p-1 pl-2 font-weight-light">{{ cv_data.name }}</td>
+            </tr>
+          {% endif %}
+          {% if cv_data.label %}
+            <tr>
+              <td class="p-1 pr-2 font-weight-bold"><b>Affiliation / Role</b></td>
+              <td class="p-1 pl-2 font-weight-light">{{ cv_data.label }}</td>
+            </tr>
+          {% endif %}
+          {% if cv_data.location %}
+            <tr>
+              <td class="p-1 pr-2 font-weight-bold"><b>Location</b></td>
+              <td class="p-1 pl-2 font-weight-light">{{ cv_data.location }}</td>
+            </tr>
+          {% endif %}
+          {% if cv_data.email %}
+            <tr>
+              <td class="p-1 pr-2 font-weight-bold"><b>Email</b></td>
+              <td class="p-1 pl-2 font-weight-light">
+                <a href="mailto:{{ cv_data.email }}">{{ cv_data.email }}</a>
+              </td>
+            </tr>
+          {% endif %}
+          {% if cv_data.website %}
+            <tr>
+              <td class="p-1 pr-2 font-weight-bold"><b>Website</b></td>
+              <td class="p-1 pl-2 font-weight-light">
+                <a href="{{ cv_data.website }}" target="_blank" rel="noopener noreferrer">{{ cv_data.website | remove: 'https://' | remove: 'http://' }}</a>
+              </td>
+            </tr>
+          {% endif %}
+          {% if cv_data.social_networks %}
+            {% for social in cv_data.social_networks %}
+              {% if social.network == 'GitHub' and social.username %}
+                <tr>
+                  <td class="p-1 pr-2 font-weight-bold"><b>GitHub</b></td>
+                  <td class="p-1 pl-2 font-weight-light">
+                    <a href="https://github.com/{{ social.username }}" target="_blank" rel="noopener noreferrer">github.com/{{ social.username }}</a>
+                  </td>
+                </tr>
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+        </table>
+      </div>
+
+      <!-- Summary -->
+      {% if cv_data.summary %}
+        <a class="anchor" id="summary"></a>
+        <div class="card mt-3 p-3">
+          <h3 class="card-title font-weight-medium">Summary</h3>
+          <p class="mb-0">{{ cv_data.summary }}</p>
+        </div>
+      {% endif %}
+
+      <!-- Dynamic Sections -->
+      {% for section in cv_data.sections %}
+        {% assign section_title = section[0] %}
+        {% assign section_items = section[1] %}
+        {% assign section_id = section_title | slugify %}
+
+        <a class="anchor" id="{{ section_id }}"></a>
+        <div class="card mt-3 p-3">
+          <h3 class="card-title font-weight-medium">{{ section_title }}</h3>
+          <div>
+            {% assign first_item = section_items | first %}
+
+            {% if first_item.image %}
+              <!-- Compact Certification Badge Grid -->
+              <div class="cv-badge-grid">
+                {% for badge in section_items %}
+                  <div class="cv-badge-card">
+                    {% if badge.url %}
+                      <a href="{{ badge.url }}" target="_blank" rel="noopener noreferrer" class="cv-badge-link">
+                        <img
+                          src="{{ badge.image | relative_url }}"
+                          alt="{{ badge.name | escape }}"
+                          class="cv-badge-img"
+                          loading="lazy"
+                        >
+                      </a>
+                    {% else %}
+                      <img
+                        src="{{ badge.image | relative_url }}"
+                        alt="{{ badge.name | escape }}"
+                        class="cv-badge-img"
+                        data-zoomable
+                        loading="lazy"
+                      >
+                    {% endif %}
+                    <div class="cv-badge-meta">
+                      <div class="cv-badge-title">
+                        {% if badge.url %}
+                          <a href="{{ badge.url }}" target="_blank" rel="noopener noreferrer">{{ badge.name }}</a>
+                        {% else %}
+                          {{ badge.name }}
+                        {% endif %}
+                      </div>
+                      {% if badge.issuer or badge.level %}
+                        <div class="cv-badge-sub">
+                          {{ badge.issuer }}{% if badge.issuer and badge.level %} · {% endif %}{{ badge.level }}
+                        </div>
+                      {% endif %}
+                    </div>
+                  </div>
+                {% endfor %}
+              </div>
+
+            {% elsif first_item.label and first_item.details %}
+              <!-- Key-Value List (e.g. Skills) -->
+              <div class="card-text font-weight-light">
+                {% for item in section_items %}
+                  <div class="cv-skill-item">
+                    <strong>{{ item.label }}:</strong> {{ item.details }}
+                  </div>
+                {% endfor %}
+              </div>
+
+            {% elsif first_item.institution or first_item.company or first_item.title or first_item.position %}
+              <!-- Timeline Entries (Education, Research Experience, Awards, Activities, Publications) -->
+              <ul class="card-text font-weight-light list-group list-group-flush">
+                {% for entry in section_items %}
+                  <li class="list-group-item">
+                    <div class="row">
+                      <div class="col-xs-2 col-sm-2 col-md-2 text-center date-column">
+                        <table class="table-cv">
+                          <tbody>
+                            {% assign display_date = entry.date | default: entry.releaseDate %}
+                            {% unless display_date %}
+                              {% if entry.start_date %}
+                                {% if entry.end_date %}
+                                  {% assign display_date = entry.start_date | append: ' – ' | append: entry.end_date %}
+                                {% else %}
+                                  {% assign display_date = entry.start_date %}
+                                {% endif %}
+                              {% endif %}
+                            {% endunless %}
+                            {% if display_date %}
+                              <tr>
+                                <td>
+                                  <span
+                                    class="badge font-weight-bold danger-color-dark align-middle"
+                                    style="min-width: 75px; white-space: normal; line-height: 1.35;"
+                                  >
+                                    {{- display_date -}}
+                                  </span>
+                                </td>
+                              </tr>
+                            {% endif %}
+                            {% if entry.location %}
+                              <tr>
+                                <td>
+                                  <p class="location">
+                                    <i class="fa-solid fa-location-dot iconlocation"></i>
+                                    {{ entry.location }}
+                                  </p>
+                                </td>
+                              </tr>
+                            {% endif %}
+                          </tbody>
+                        </table>
+                      </div>
+
+                      <div class="col-xs-10 col-sm-10 col-md-10 mt-2 mt-md-0">
+                        {% assign heading = entry.studyType | default: entry.position | default: entry.title %}
+                        {% if heading %}
+                          <h6 class="title font-weight-bold ml-1 ml-md-4">
+                            {% if entry.url %}
+                              <a href="{{ entry.url }}" target="_blank" rel="noopener noreferrer">{{ heading }}</a>
+                            {% else %}
+                              {{ heading }}
+                            {% endif %}
+                          </h6>
+                        {% endif %}
+
+                        {% assign org = entry.institution | default: entry.company | default: entry.awarder | default: entry.publisher %}
+                        {% if org %}
+                          <h6 class="ml-1 ml-md-4" style="font-size: 0.95rem">{{ org }}</h6>
+                        {% endif %}
+
+                        {% if entry.supervisor %}
+                          <h6 class="ml-1 ml-md-4" style="font-size: 0.92rem; font-style: italic">
+                            Supervisor: {{ entry.supervisor }}
+                          </h6>
+                        {% elsif entry.area and entry.studyType != entry.area %}
+                          {% unless entry.studyType contains entry.area %}
+                            <h6 class="ml-1 ml-md-4" style="font-size: 0.92rem; font-style: italic">{{ entry.area }}</h6>
+                          {% endunless %}
+                        {% endif %}
+
+                        {% if entry.authors %}
+                          <p class="ml-1 ml-md-4 mb-1" style="font-size: 0.92rem">
+                            {{ entry.authors | join: ', ' }}
+                          </p>
+                        {% endif %}
+
+                        {% if entry.summary %}
+                          <p class="ml-1 ml-md-4 mb-1" style="font-size: 0.95rem">{{ entry.summary | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+                        {% endif %}
+
+                        {% if entry.highlights and entry.highlights.size > 0 %}
+                          <ul class="items">
+                            {% for item in entry.highlights %}
+                              <li>
+                                <span class="item">{{ item | markdownify | remove: '<p>' | remove: '</p>' }}</span>
+                              </li>
+                            {% endfor %}
+                          </ul>
+                        {% endif %}
+                      </div>
+                    </div>
+                  </li>
+                {% endfor %}
+              </ul>
+
+            {% else %}
+              <!-- Tag / Chip List (e.g. Research Interests) -->
+              <div class="cv-tag-list">
+                {% for tag in section_items %}
+                  <span class="cv-tag">{{ tag }}</span>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </article>
+</div>
+
+<style>
+  .cv-skill-item {
+    padding: 0.35rem 0;
+    line-height: 1.55;
+  }
+  .cv-tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-top: 0.25rem;
+  }
+  .cv-tag {
+    display: inline-block;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    background-color: var(--global-code-bg-color);
+    color: var(--global-theme-color);
+    border: 1px solid var(--global-divider-color);
+  }
+  .cv-badge-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+    gap: 0.9rem;
+    padding-top: 0.35rem;
+  }
+  .cv-badge-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0.65rem 0.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--global-divider-color);
+    background-color: var(--global-bg-color);
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .cv-badge-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--global-theme-color);
+  }
+  .cv-badge-img {
+    width: 88px;
+    height: 88px;
+    object-fit: contain;
+    border-radius: 6px;
+    display: block;
+    margin-bottom: 0.5rem;
+    cursor: zoom-in;
+  }
+  .cv-badge-link .cv-badge-img {
+    cursor: pointer;
+  }
+  .cv-badge-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--global-text-color);
+  }
+  .cv-badge-sub {
+    margin-top: 0.2rem;
+    font-size: 0.72rem;
+    color: var(--global-text-color-light);
+  }
+</style>

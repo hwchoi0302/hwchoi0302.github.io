@@ -2,7 +2,7 @@
 layout: page
 permalink: /publications/
 title: publications
-description: Graduate research papers and preprints.
+description: Research papers and preprints.
 nav: true
 nav_order: 2
 ---

@@ -92,9 +92,14 @@ git push
 ## 4. CV (웹 + PDF) 수정
 
 - **웹에 표시되는 CV 내용 수정**: `_data/cv.yml`
-  - `Education`, `Research Experience`, `Publications`, `Awards & Honors`, `Skills` 항목을 YAML 형식에 맞춰 편집합니다.
-- **PDF 파일 교체**:
-  - `assets/pdf/cv.pdf` 파일을 본인의 최신 CV PDF로 덮어쓰기하면 CV 페이지 우측 상단 PDF 버튼과 소셜 아이콘에 바로 반영됩니다.
+  - `Research Interests`, `Education`, `Research Experience`, `Honors & Awards`, `Leadership & Academic Activities`, `Additional Experience`, `Skills`, `Certifications` 항목을 YAML 형식에 맞춰 편집합니다. (`_layouts/cv.liquid`가 이 구조를 자동으로 렌더링합니다.)
+  - **인증서 배지 추가**: 배지 이미지(.png)를 `assets/img/badges/`에 저장한 뒤 `_data/cv.yml`의 `Certifications:` 아래에 항목을 추가합니다.
+- **PDF 파일 생성 및 교체**:
+  - `tex/cv.tex`를 수정한 뒤 `xelatex`로 컴파일해 `assets/pdf/cv.pdf`에 반영합니다:
+    ```bash
+    xelatex -output-directory=/tmp tex/cv.tex && cp /tmp/cv.pdf assets/pdf/cv.pdf
+    ```
+  - CV 페이지 우측 상단 PDF 버튼과 소셜 아이콘에 바로 반영됩니다.
 
 ---
 

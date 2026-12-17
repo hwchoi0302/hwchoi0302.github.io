@@ -1,65 +1,113 @@
 cv:
   name: Hyunwoo Choi (최현우)
-  label: Graduate Researcher
+  label: Undergraduate Student in Physics · Undergraduate Research Intern
   email: hwchoi030235@yonsei.ac.kr
   location: Seoul, South Korea
-  image: ""
-  summary: Graduate student and researcher at Yonsei University. Interested in research, engineering, and writing essays.
-
+  website: https://hwchoi0302.github.io/
   social_networks:
     - network: GitHub
       username: hwchoi0302
+  summary: >-
+    Undergraduate student in Physics at Yonsei University with research interests in
+    quantum computing, Hamiltonian simulation, quantum circuit optimization, and
+    many-body physics.
 
   sections:
+    Research Interests:
+      - Quantum Computing
+      - Hamiltonian Simulation
+      - Quantum Circuit Optimization
+      - Many-Body Physics
+
     Education:
       - institution: Yonsei University
         location: Seoul, South Korea
         url: https://www.yonsei.ac.kr/
-        area: Your Department / Major
-        studyType: M.S. / Ph.D. Candidate
-        start_date: 2024-03
-        end_date: present
+        area: Physics
+        studyType: B.S. in Physics
+        date: Mar 2021 – Expected Aug 2027
         highlights:
-          - "Research focus: (Add your research topics here)"
-          - "Advisor: (Add your advisor's name)"
-
-      - institution: Yonsei University
-        location: Seoul, South Korea
-        area: Your Undergraduate Major
-        studyType: B.S.
-        start_date: 2020-03
-        end_date: 2024-02
-        highlights:
-          - "Relevant coursework or honors"
+          - "GPA: 3.7 / 4.3"
+          - "Honors: Academic Excellence Award (Spring 2026)"
+          - "Relevant Coursework: Quantum Mechanics I/II, Electrodynamics I/II, Statistical Mechanics, Quantum Information, Linear Algebra"
 
     Research Experience:
-      - company: Your Lab Name, Yonsei University
-        position: Graduate Research Assistant
+      # Tip: 웹페이지에는 PDF보다 더 자세한 연구 내용(방법론, 구현 결과, 링크 등)을 highlights에 자유롭게 추가할 수 있습니다.
+      - institution: Yonsei University
+        position: Undergraduate Research Intern
         location: Seoul, South Korea
-        start_date: 2024-03
-        end_date: present
-        summary: Conducting graduate research and publishing papers.
+        date: 2026 – Present
+        supervisor: Prof. Chaeyeon Park
         highlights:
-          - Key project or contribution 1
-          - Key project or contribution 2
+          - Conducted undergraduate research projects on Quantum Machine Learning (QML) and Variational Quantum Algorithms (VQA).
 
-    Publications:
-      - title: "Sample Research Paper Title (Replace with your actual paper)"
-        authors:
-          - Hyunwoo Choi
-          - Co-Author Name
-        publisher: Conference / Journal Name
-        releaseDate: 2026-01
-        url: https://hwchoi0302.github.io/publications/
+      - institution: Yonsei University
+        position: Undergraduate Research Intern
+        location: Seoul, South Korea
+        date: Jul 2023 – Dec 2023
+        supervisor: Prof. Kyungsun Moon
+        highlights:
+          - Studied theoretical foundations and frameworks of Quantum Error Mitigation (QEM).
 
-    Awards & Honors:
-      - title: Scholarship / Award Name
-        date: 2025-09
-        awarder: Yonsei University
-        summary: Brief description of the award or scholarship.
+    Honors & Awards:
+      - title: Minister of Science and ICT Award (1st Place)
+        awarder: Quantum Information Competition
+        date: Jul 2026
+        highlights:
+          - "Awarded 1st place (Minister's Award) for a project on **Trotter simulation**."
+
+      - title: Academic Excellence Award
+        awarder: Yonsei University (7th Semester)
+        date: Spring 2026
+
+    Leadership & Academic Activities:
+      - institution: QIYA (Quantum Computing Society)
+        position: 4th Cohort Member
+        date: 2026 – Present
+
+      - institution: SCC (Physics Academic Society, Yonsei University)
+        position: Member & Peer Tutor
+        date: Mar 2021 – Jun 2023
+        highlights:
+          - Tutored undergraduate peers in Quantum Computing and Quantum Information Theory (Junior year).
+          - Participated in a year-long study group on Classical Mechanics (Sophomore year).
+          - Participated in a year-long study group on General Physics and completed Quantum Mechanics tutoring (Freshman year).
+
+      - institution: Private & Peer Tutoring
+        position: Tutor
+        date: 2021, Jan 2024 – Mar 2024
+        highlights:
+          - Tutored Quantum Mechanics (Jan 2024 – Mar 2024) and Python programming (2021).
+
+    Additional Experience:
+      - institution: Republic of Korea Air Force (39th Wing)
+        position: Special Equipment Maintenance Specialist (Mandatory Military Service)
+        date: Apr 2024 – Jan 2026
 
     Skills:
       - label: Programming
-        details: Python, C/C++, Markdown, LaTeX
-      - label: Research Tools
-        details: PyTorch, Git, Linux
+        details: Python (Intermediate)
+      - label: Tools & Frameworks
+        details: IBM Qiskit, LaTeX, Git
+      - label: Languages
+        details: Korean (Native), English (Conversational)
+
+    Certifications:
+      # 새 인증서 배지를 추가하려면 이미지를 assets/img/badges/에 넣고 아래에 항목을 추가하세요.
+      # Credly 검증 링크가 있으면 url: 항목을 추가하면 클릭 시 해당 페이지로 이동합니다.
+      - name: Qiskit Global Summer School 2026 – Quantum Fundamentals
+        issuer: IBM Quantum
+        level: Intermediate
+        image: /assets/img/badges/qiskit-global-summer-school-2026-quantum-fundamentals.png
+      - name: Fundamentals of Quantum Algorithms
+        issuer: IBM Quantum
+        level: Intermediate
+        image: /assets/img/badges/fundamentals-of-quantum-algorithms.png
+      - name: Quantum Machine Learning
+        issuer: IBM Quantum
+        level: Intermediate
+        image: /assets/img/badges/quantum-machine-learning.png
+      - name: Basics of Quantum Information
+        issuer: IBM Quantum
+        level: Foundational
+        image: /assets/img/badges/basics-of-quantum-information.png
