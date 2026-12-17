@@ -182,41 +182,57 @@
   year   = {2026},
   month  = {Jun},
   url    = {https://hwchoi0302.github.io/blog/2026/systems-from-axioms/}
-}</code></pre> </details> </aside> <br> <hr> <br> <h2 class="text-3xl font-semibold mb-4 mt-12">Enjoy Reading This Article?</h2> <p class="mb-2">Here are some more articles you might like to read next:</p> <ul class="list-disc pl-7 my-3 space-y-2 marker:text-[var(--global-theme-color)]"> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/ai-and-consciousness-2/">의식과 AI [2편]</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/ai-and-consciousness-1/">AI와 의식 [1편]</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/how-to-eliminate-religion/">종교를 없애는 방법</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/china-real-estate-and-capital-markets/">중국의 부동산과 자본 시장</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/petrodollar-crisis/">페트로 달러의 위기와 두 가지 해결책</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/flying-cars-and-future-cities/">하늘을 나는 자동차와 미래 도시</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/crisis-of-representation-and-markets/">21세기 대의제와 시장경제의 구조적 위기</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/irony-and-future-of-welfare/">복지에 관한 아이러니와 미래</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/why-we-study/">공부의 이유</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/on-love/">사랑에 관하여</a> </li> </ul> <div id="giscus_thread" style="max-width: 930px; margin: 0 auto;"> <br> <script>
-    (function setupGiscus() {
-      function determineGiscusTheme() {
-        var theme = localStorage.getItem("theme") || document.documentElement.getAttribute("data-theme") || "system";
-if (theme === "dark") return "dark";
-if (theme === "light") return "light";
-var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-return prefersDark ? "dark" : "light";
+}</code></pre> </details> </aside> <br> <hr> <br> <h2 class="text-3xl font-semibold mb-4 mt-12">Enjoy Reading This Article?</h2> <p class="mb-2">Here are some more articles you might like to read next:</p> <ul class="list-disc pl-7 my-3 space-y-2 marker:text-[var(--global-theme-color)]"> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/ai-and-consciousness-2/">의식과 AI [2편]</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/ai-and-consciousness-1/">AI와 의식 [1편]</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/how-to-eliminate-religion/">종교를 없애는 방법</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/china-real-estate-and-capital-markets/">중국의 부동산과 자본 시장</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/petrodollar-crisis/">페트로 달러의 위기와 두 가지 해결책</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/flying-cars-and-future-cities/">하늘을 나는 자동차와 미래 도시</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/crisis-of-representation-and-markets/">21세기 대의제와 시장경제의 구조적 위기</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/irony-and-future-of-welfare/">복지에 관한 아이러니와 미래</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/why-we-study/">공부의 이유</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/on-love/">사랑에 관하여</a> </li> </ul> <section class="post-comments" style="margin-top: 2.5rem;"> <div class="commentbox"></div> </section> <script src="https://unpkg.com/commentbox.io/dist/commentBox.min.js"></script> <script>
+    (function () {
+      var projectId = "5650715603107840-proj";
+      var cleanup = null;
 
+      function getThemeColors() {
+        var theme = document.documentElement.getAttribute("data-theme");
+        var isDark =
+          theme === "dark" ||
+          (!theme && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        return {
+          backgroundColor: null,
+          textColor: isDark ? "#e5e7eb" : "#1f2937",
+          subtextColor: isDark ? "#9ca3af" : "#6b7280",
+        };
       }
 
-      var giscusTheme = determineGiscusTheme();
-      var attrs = {
-        src: "https://giscus.app/client.js",
-        "data-repo": "hwchoi0302/hwchoi0302.github.io",
-        "data-repo-id": "R_kgDOV3i2Lg",
-        "data-category": "Comments",
-        "data-category-id": "DIC_kwDOV3i2Ls4DLt6f",
-        "data-mapping": "pathname",
-        "data-strict": "1",
-        "data-reactions-enabled": "1",
-        "data-emit-metadata": "0",
-        "data-input-position": "bottom",
-        "data-theme": giscusTheme,
-        "data-lang": "ko",
-        crossorigin: "anonymous",
-        async: true
-      };
+      function mountCommentBox() {
+        if (typeof window.commentBox !== "function") return;
+        if (typeof cleanup === "function") {
+          cleanup();
+          cleanup = null;
+        }
+        var colors = getThemeColors();
+        cleanup = window.commentBox(projectId, {
+          className: "commentbox",
+          defaultBoxId: "commentbox",
+          backgroundColor: colors.backgroundColor,
+          textColor: colors.textColor,
+          subtextColor: colors.subtextColor,
+          createBoxUrl: function (boxId, pageLocation) {
+            pageLocation.search = "";
+            pageLocation.hash = boxId;
+            return pageLocation.href;
+          },
+        });
+      }
 
-      var giscusScript = document.createElement("script");
-      Object.entries(attrs).forEach(function(entry) { giscusScript.setAttribute(entry[0], entry[1]); });
-      var host = document.getElementById("giscus_thread");
-      if (host) host.appendChild(giscusScript);
+      mountCommentBox();
+
+      var observer = new MutationObserver(function (mutations) {
+        for (var i = 0; i < mutations.length; i++) {
+          if (mutations[i].attributeName === "data-theme") {
+            mountCommentBox();
+            break;
+          }
+        }
+      });
+      observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     })();
-  </script> <noscript> Please enable JavaScript to view the <a href="http://giscus.app/?ref_noscript" rel="external nofollow noopener" target="_blank">comments powered by giscus.</a> </noscript> </div> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Hyunwoo Choi. </div> </footer> <script>
+  </script> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Hyunwoo Choi. </div> </footer> <script>
   window.alFolio = {
     compatBootstrap: false
   };
