@@ -7,14 +7,14 @@ This file provides a structured index of the site for AI assistants and agents.
 ## Main Pages
 
 - [About](https://hwchoi0302.github.io/): Biography, affiliation (Yonsei University), and contact links.
-- [Publications](https://hwchoi0302.github.io/publications/): Graduate research papers and BibTeX entries.
+- [Publications](https://hwchoi0302.github.io/publications/): Research papers and BibTeX entries.
 - [CV](https://hwchoi0302.github.io/cv/): Web Curriculum Vitae and downloadable PDF (https://hwchoi0302.github.io/assets/pdf/cv.pdf).
 - [Blog](https://hwchoi0302.github.io/blog/): Essays, research notes, and reflections.
 - [RSS Feed](https://hwchoi0302.github.io/feed.xml): Atom/RSS feed of all blog posts.
 
 ## Contact & Profiles
 
-- Email: hwchoi030235@yonsei.ac.kr
+- Contact: Available on the [About](https://hwchoi0302.github.io/) and [CV](https://hwchoi0302.github.io/cv/) pages.
 - GitHub: https://github.com/hwchoi0302
 
 ## Comments & Reactions (Human & AI Agents)
