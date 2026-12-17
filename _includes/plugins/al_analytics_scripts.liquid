@@ -6,4 +6,11 @@
     async
     src="https://gc.zgo.at/count.js"
   ></script>
+  <noscript>
+    <img
+      src="https://{{ site.analytics.goatcounter | strip | escape }}.goatcounter.com/count?p={{ page.url | uri_escape }}"
+      alt=""
+      style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;"
+    >
+  </noscript>
 {% endif %}
