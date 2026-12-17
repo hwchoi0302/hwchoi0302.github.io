@@ -149,7 +149,13 @@ related_blog_posts:
   enabled: true
   max_related: 3
 
-# Giscus comments (RECOMMENDED)
+# CommentBox.io comments (no GitHub login required; supports guest comments & moderation)
+# Create a free project at https://dashboard.commentbox.io/ and paste your Project ID below.
+# Once project_id is filled in, blog posts automatically switch from Giscus to CommentBox.io.
+commentbox:
+  project_id: # e.g. 5678901234567890-proj
+
+# Giscus comments (fallback when commentbox.project_id is empty)
 # Follow instructions on https://giscus.app/ to setup for your repo to fill out the information below.
 giscus:
   repo: hwchoi0302/hwchoi0302.github.io # <your-github-user-name>/<your-github-repo-name>

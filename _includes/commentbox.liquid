@@ -1,0 +1,58 @@
+{% if site.commentbox and site.commentbox.project_id and site.commentbox.project_id != '' %}
+  <section class="post-comments" style="margin-top: 2.5rem;">
+    <div class="commentbox"></div>
+  </section>
+
+  <script src="https://unpkg.com/commentbox.io/dist/commentBox.min.js"></script>
+  <script>
+    (function () {
+      var projectId = {{ site.commentbox.project_id | strip | jsonify }};
+      var cleanup = null;
+
+      function getThemeColors() {
+        var theme = document.documentElement.getAttribute("data-theme");
+        var isDark =
+          theme === "dark" ||
+          (!theme && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        return {
+          backgroundColor: null,
+          textColor: isDark ? "#e5e7eb" : "#1f2937",
+          subtextColor: isDark ? "#9ca3af" : "#6b7280",
+        };
+      }
+
+      function mountCommentBox() {
+        if (typeof window.commentBox !== "function") return;
+        if (typeof cleanup === "function") {
+          cleanup();
+          cleanup = null;
+        }
+        var colors = getThemeColors();
+        cleanup = window.commentBox(projectId, {
+          className: "commentbox",
+          defaultBoxId: "commentbox",
+          backgroundColor: colors.backgroundColor,
+          textColor: colors.textColor,
+          subtextColor: colors.subtextColor,
+          createBoxUrl: function (boxId, pageLocation) {
+            pageLocation.search = "";
+            pageLocation.hash = boxId;
+            return pageLocation.href;
+          },
+        });
+      }
+
+      mountCommentBox();
+
+      var observer = new MutationObserver(function (mutations) {
+        for (var i = 0; i < mutations.length; i++) {
+          if (mutations[i].attributeName === "data-theme") {
+            mountCommentBox();
+            break;
+          }
+        }
+      });
+      observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    })();
+  </script>
+{% endif %}

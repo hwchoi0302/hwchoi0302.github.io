@@ -108,9 +108,10 @@ git push
 - **주간/야간 모드 색상 변경**: `_includes/head.liquid` 맨 아래 `<style>` 블록에서 색상을 바꿀 수 있습니다.
   - 주간 모드(`:root`): 밝은 블루 (`#2563eb`)
   - 야간 모드(`html[data-theme="dark"]`): 파스텔 쿨톤 레드 (`#f48fa4`)
-- **댓글/좋아요(Giscus) 활성화**:
-  1. GitHub 저장소 **Settings → General → Features → Discussions** 체크
-  2. [giscus.app/ko](https://giscus.app/ko)에서 `hwchoi0302/hwchoi0302.github.io` 입력 후 발급된 `repo_id`, `category_id`를 `_config.yml`의 `giscus:` 아래에 입력
-- **방문자 통계(GoatCounter) 활성화**:
-  1. [goatcounter.com](https://www.goatcounter.com/)에서 무료 계정 생성
-  2. 생성한 코드(예: `hwchoi0302`)를 `_config.yml`의 `analytics.goatcounter:`에 입력
+- **댓글(CommentBox.io) 활성화 (GitHub 로그인 불필요, 스팸 승인제)**:
+  1. [dashboard.commentbox.io](https://dashboard.commentbox.io/)에서 무료 가입 후 프로젝트 생성 (`https://hwchoi0302.github.io`)
+  2. 프로젝트 설정에서 **Moderation(관리자 승인 후 게시)** 활성화 (스팸 방지) 및 원하는 로그인/익명 옵션 설정
+  3. 발급된 **Project ID**를 `_config.yml`의 `commentbox.project_id:`에 입력 후 `git push`
+- **방문자 통계(GoatCounter) 확인 (쿠키 없음)**:
+  1. [goatcounter.com](https://www.goatcounter.com/)에서 코드 `hwchoi0302`로 무료 계정 생성 (이미 `_config.yml`에 연동 완료)
+  2. `https://hwchoi0302.goatcounter.com`에서 방문자 수, 인기 글, 유입 경로 확인
