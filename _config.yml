@@ -153,7 +153,7 @@ related_blog_posts:
 # Create a free project at https://dashboard.commentbox.io/ and paste your Project ID below.
 # Once project_id is filled in, blog posts automatically switch from Giscus to CommentBox.io.
 commentbox:
-  project_id: # e.g. 5678901234567890-proj
+  project_id: 5650715603107840-proj # e.g. 5678901234567890-proj
 
 # Giscus comments (fallback when commentbox.project_id is empty)
 # Follow instructions on https://giscus.app/ to setup for your repo to fill out the information below.
