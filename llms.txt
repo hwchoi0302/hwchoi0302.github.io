@@ -26,5 +26,25 @@ Authenticated users and AI agents with GitHub API/GraphQL access can read discus
 
 ## Blog Posts
 
+- [의식과 AI [2편]](https://hwchoi0302.github.io/blog/2026/ai-and-consciousness-2/) (2026-11-24): 의식의 창발과 여러 쟁점들
+
+- [AI와 의식 [1편]](https://hwchoi0302.github.io/blog/2026/ai-and-consciousness-1/) (2026-11-23): 의식의 정의와 AI의 의식 가능성
+
 - [종교를 없애는 방법](https://hwchoi0302.github.io/blog/2026/how-to-eliminate-religion/) (2026-11-22): 종교의 소멸과 대체 이념: 현실의 맹목적 신앙
+
+- [중국의 부동산과 자본 시장](https://hwchoi0302.github.io/blog/2026/china-real-estate-and-capital-markets/) (2026-11-02): 토지 본위제의 해체부터 증시 부양의 실패까지, 중국의 국가 주도 자본주의
+
+- [페트로 달러의 위기와 두 가지 해결책](https://hwchoi0302.github.io/blog/2026/petrodollar-crisis/) (2026-08-21)
+
+- [하늘을 나는 자동차와 미래 도시](https://hwchoi0302.github.io/blog/2026/flying-cars-and-future-cities/) (2026-08-17): 모빌리티 패러다임의 전환과 그 조건
+
+- [21세기 대의제와 시장경제의 구조적 위기](https://hwchoi0302.github.io/blog/2026/crisis-of-representation-and-markets/) (2026-07-19): 민주주의의 붕괴와 자본주의의 한계
+
+- [공리로부터의 도덕, 정치, 경제 체제](https://hwchoi0302.github.io/blog/2026/systems-from-axioms/) (2026-06-27): 완전하고 영원한 체제에 대한 고찰
+
+- [복지에 관한 아이러니와 미래](https://hwchoi0302.github.io/blog/2026/irony-and-future-of-welfare/) (2026-06-26): 복지는 권리인가 시혜인가.
+
+- [공부의 이유](https://hwchoi0302.github.io/blog/2026/why-we-study/) (2026-06-10): 우리는 왜 끊임없이 탐구하는가
+
+- [사랑에 관하여](https://hwchoi0302.github.io/blog/2026/on-love/) (2026-06-10): 완벽하고 진정한 사랑이 뭘까.
 
