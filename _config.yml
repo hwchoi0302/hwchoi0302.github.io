@@ -152,7 +152,7 @@ related_blog_posts:
 # Waline comments (no login required, Korean UI, dark mode, anti-spam via Turnstile / moderation)
 # Deploy Waline server on Vercel + PostgreSQL (Neon/Supabase), then paste your server URL below.
 waline:
-  server_url: # e.g. https://your-waline.vercel.app
+  server_url: https://waline-comments-omega-roan.vercel.app # e.g. https://your-waline.vercel.app
   turnstile_key: # (Optional) Cloudflare Turnstile Site Key for invisible bot protection
 
 # Giscus comments (disabled; replaced by Waline)
