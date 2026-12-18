@@ -110,7 +110,7 @@ git push
   - 야간 모드(`html[data-theme="dark"]`): 파스텔 쿨톤 레드 (`#f48fa4`)
 - **댓글(Waline) 활성화 (로그인 완전 제거, 한국어/다크모드/스팸 차단)**:
   1. 무료 PostgreSQL DB 생성 (Neon 또는 Supabase) 후 [waline.pgsql](https://github.com/walinejs/waline/blob/main/assets/waline.pgsql) SQL 실행
-  2. Vercel에 Waline 서버 배포 (`PG_HOST`, `PG_PORT`, `PG_USER`, `PG_PASSWORD`, `PG_DB`, `PG_SSL=true`, `COMMENT_AUDIT=true`, `IPQPS=60` 환경변수 설정 후 Redeploy)
+  2. Vercel에 Waline 서버 배포 (`PG_HOST`, `PG_PORT`, `PG_USER`, `PG_PASSWORD`, `PG_DB`, `PG_SSL=true`, `IPQPS=60` 환경변수 설정 후 Redeploy; 승인제 원할 때만 `COMMENT_AUDIT=true` 추가)
   3. (선택) Cloudflare Turnstile 무료 키 발급 후 Vercel(`TURNSTILE_KEY`, `TURNSTILE_SECRET`)과 `_config.yml`의 `waline.turnstile_key:`에 입력
   4. 배포된 Vercel 주소를 `_config.yml`의 `waline.server_url:`에 입력 후 `git push`
 - **방문자 통계(GoatCounter) 확인 (쿠키 없음)**:
