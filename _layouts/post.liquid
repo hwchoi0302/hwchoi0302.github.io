@@ -178,13 +178,11 @@ layout: default
     </div>
   {% endif %}
 
-  <!-- Comments -->
-  {% if site.commentbox and site.commentbox.project_id and site.commentbox.project_id != '' %}
+  <!-- Comments (Waline: no login required) -->
+  {% if site.waline and site.waline.server_url and site.waline.server_url != '' %}
     {% if page.comments != false %}
-      {% include commentbox.liquid %}
+      {% include waline.liquid %}
     {% endif %}
-  {% elsif site.plugins contains 'al_comments' %}
-    {% include plugins/al_comments.liquid %}
   {% endif %}
 
   <!-- Copyright & Citation Box (below comments) -->

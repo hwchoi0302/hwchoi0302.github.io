@@ -1,0 +1,47 @@
+{% if site.waline and site.waline.server_url and site.waline.server_url != '' %}
+  <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
+  <style>
+    :root {
+      --waline-theme-color: var(--global-theme-color);
+      --waline-active-color: var(--global-hover-color);
+      --waline-bgcolor: transparent;
+    }
+    html[data-theme="dark"] {
+      --waline-bgcolor: transparent;
+      --waline-bgcolor-light: rgba(255, 255, 255, 0.04);
+      --waline-border-color: var(--global-divider-color);
+    }
+    .post-comments {
+      margin-top: 2.5rem;
+    }
+  </style>
+
+  <section class="post-comments">
+    <div id="waline"></div>
+  </section>
+
+  <script type="module">
+    import { init } from "https://unpkg.com/@waline/client@v3/dist/waline.js";
+
+    const options = {
+      el: "#waline",
+      serverURL: {{ site.waline.server_url | strip | jsonify }},
+      path: {{ page.url | jsonify }},
+      lang: "ko",
+      dark: 'html[data-theme="dark"]',
+      login: "disable",
+      meta: ["nick", "mail"],
+      requiredMeta: ["nick"],
+      imageUploader: false,
+      search: false,
+      reaction: true,
+      copyright: false,
+    };
+
+    {% if site.waline.turnstile_key and site.waline.turnstile_key != '' %}
+      options.turnstileKey = {{ site.waline.turnstile_key | strip | jsonify }};
+    {% endif %}
+
+    init(options);
+  </script>
+{% endif %}

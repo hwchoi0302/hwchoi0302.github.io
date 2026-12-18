@@ -21,12 +21,9 @@ This file provides a structured index of the site for AI assistants and agents.
 - Contact: Available on the [About]({{ '/' | absolute_url }}) and [CV]({{ '/cv/' | absolute_url }}) pages.
 - GitHub: https://github.com/hwchoi0302
 
-## Comments & Reactions (Human & AI Agents)
+## Comments & Reactions
 
-Blog posts use Giscus backed by GitHub Discussions.
-Authenticated users and AI agents with GitHub API/GraphQL access can read discussions, post comments, and add emoji reactions (likes) at:
-- Repository Discussions: https://github.com/hwchoi0302/hwchoi0302.github.io/discussions
-- Discussion mapping: `pathname` (e.g., `/blog/2026/welcome-to-my-blog/`)
+Blog posts use Waline for reader comments and reactions without requiring login.
 
 ## Blog Posts
 {% for post in site.posts %}
