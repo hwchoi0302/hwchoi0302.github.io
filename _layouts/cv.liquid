@@ -158,98 +158,71 @@ layout: default
               </div>
 
             {% elsif first_item.institution or first_item.company or first_item.title or first_item.position %}
-              <!-- Timeline Entries (Education, Research Experience, Awards, Activities, Publications) -->
-              <ul class="card-text font-weight-light list-group list-group-flush">
+              <!-- Minimal Academic Entries (Education, Research Experience, Awards, Activities, Publications) -->
+              <ul class="card-text font-weight-light list-group list-group-flush cv-entry-list">
                 {% for entry in section_items %}
-                  <li class="list-group-item">
-                    <div class="row">
-                      <div class="col-xs-2 col-sm-2 col-md-2 text-center date-column">
-                        <table class="table-cv">
-                          <tbody>
-                            {% assign display_date = entry.date | default: entry.releaseDate %}
-                            {% unless display_date %}
-                              {% if entry.start_date %}
-                                {% if entry.end_date %}
-                                  {% assign display_date = entry.start_date | append: ' – ' | append: entry.end_date %}
-                                {% else %}
-                                  {% assign display_date = entry.start_date %}
-                                {% endif %}
-                              {% endif %}
-                            {% endunless %}
-                            {% if display_date %}
-                              <tr>
-                                <td>
-                                  <span
-                                    class="badge font-weight-bold danger-color-dark align-middle"
-                                    style="min-width: 75px; white-space: normal; line-height: 1.35;"
-                                  >
-                                    {{- display_date -}}
-                                  </span>
-                                </td>
-                              </tr>
-                            {% endif %}
-                            {% if entry.location %}
-                              <tr>
-                                <td>
-                                  <p class="location">
-                                    <i class="fa-solid fa-location-dot iconlocation"></i>
-                                    {{ entry.location }}
-                                  </p>
-                                </td>
-                              </tr>
-                            {% endif %}
-                          </tbody>
-                        </table>
-                      </div>
+                  {% assign display_date = entry.date | default: entry.releaseDate %}
+                  {% unless display_date %}
+                    {% if entry.start_date %}
+                      {% if entry.end_date %}
+                        {% assign display_date = entry.start_date | append: ' – ' | append: entry.end_date %}
+                      {% else %}
+                        {% assign display_date = entry.start_date %}
+                      {% endif %}
+                    {% endif %}
+                  {% endunless %}
 
-                      <div class="col-xs-10 col-sm-10 col-md-10 mt-2 mt-md-0">
-                        {% assign heading = entry.studyType | default: entry.position | default: entry.title %}
+                  {% assign heading = entry.studyType | default: entry.position | default: entry.title %}
+                  {% assign org = entry.institution | default: entry.company | default: entry.awarder | default: entry.publisher %}
+
+                  <li class="list-group-item cv-entry">
+                    <div class="cv-entry-head">
+                      <div class="cv-entry-title">
                         {% if heading %}
-                          <h6 class="title font-weight-bold ml-1 ml-md-4">
-                            {% if entry.url %}
-                              <a href="{{ entry.url }}" target="_blank" rel="noopener noreferrer">{{ heading }}</a>
-                            {% else %}
-                              {{ heading }}
-                            {% endif %}
-                          </h6>
-                        {% endif %}
-
-                        {% assign org = entry.institution | default: entry.company | default: entry.awarder | default: entry.publisher %}
-                        {% if org %}
-                          <h6 class="ml-1 ml-md-4" style="font-size: 0.95rem">{{ org }}</h6>
-                        {% endif %}
-
-                        {% if entry.supervisor %}
-                          <h6 class="ml-1 ml-md-4" style="font-size: 0.92rem; font-style: italic">
-                            Supervisor: {{ entry.supervisor }}
-                          </h6>
-                        {% elsif entry.area and entry.studyType != entry.area %}
-                          {% unless entry.studyType contains entry.area %}
-                            <h6 class="ml-1 ml-md-4" style="font-size: 0.92rem; font-style: italic">{{ entry.area }}</h6>
-                          {% endunless %}
-                        {% endif %}
-
-                        {% if entry.authors %}
-                          <p class="ml-1 ml-md-4 mb-1" style="font-size: 0.92rem">
-                            {{ entry.authors | join: ', ' }}
-                          </p>
-                        {% endif %}
-
-                        {% if entry.summary %}
-                          <p class="ml-1 ml-md-4 mb-1" style="font-size: 0.95rem">{{ entry.summary | markdownify | remove: '<p>' | remove: '</p>' }}</p>
-                        {% endif %}
-
-                        {% if entry.highlights and entry.highlights.size > 0 %}
-                          <ul class="items">
-                            {% for item in entry.highlights %}
-                              <li>
-                                <span class="item">{{ item | markdownify | remove: '<p>' | remove: '</p>' }}</span>
-                              </li>
-                            {% endfor %}
-                          </ul>
+                          {% if entry.url %}
+                            <a href="{{ entry.url }}" target="_blank" rel="noopener noreferrer">{{ heading }}</a>
+                          {% else %}
+                            {{ heading }}
+                          {% endif %}
                         {% endif %}
                       </div>
+                      {% if display_date %}
+                        <div class="cv-entry-date">{{ display_date }}</div>
+                      {% endif %}
                     </div>
+
+                    {% if org or entry.location %}
+                      <div class="cv-entry-sub">
+                        <span class="cv-entry-org">{{ org }}</span>
+                        {% if entry.location %}
+                          <span class="cv-entry-location">{{ entry.location }}</span>
+                        {% endif %}
+                      </div>
+                    {% endif %}
+
+                    {% if entry.supervisor %}
+                      <div class="cv-entry-note">Supervisor: {{ entry.supervisor }}</div>
+                    {% elsif entry.area and entry.studyType != entry.area %}
+                      {% unless entry.studyType contains entry.area %}
+                        <div class="cv-entry-note">{{ entry.area }}</div>
+                      {% endunless %}
+                    {% endif %}
+
+                    {% if entry.authors %}
+                      <div class="cv-entry-authors">{{ entry.authors | join: ', ' }}</div>
+                    {% endif %}
+
+                    {% if entry.summary %}
+                      <p class="cv-entry-summary">{{ entry.summary | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+                    {% endif %}
+
+                    {% if entry.highlights and entry.highlights.size > 0 %}
+                      <ul class="cv-entry-items">
+                        {% for item in entry.highlights %}
+                          <li>{{ item | markdownify | remove: '<p>' | remove: '</p>' }}</li>
+                        {% endfor %}
+                      </ul>
+                    {% endif %}
                   </li>
                 {% endfor %}
               </ul>
@@ -270,6 +243,76 @@ layout: default
 </div>
 
 <style>
+  .cv-entry-list .cv-entry {
+    padding: 0.75rem 0.25rem;
+  }
+  .cv-entry-list .cv-entry:first-child {
+    padding-top: 0.25rem;
+  }
+  .cv-entry-list .cv-entry:last-child {
+    padding-bottom: 0.15rem;
+  }
+  .cv-entry-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+  }
+  .cv-entry-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--global-text-color);
+  }
+  .cv-entry-date {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--global-text-color-light);
+    white-space: nowrap;
+  }
+  .cv-entry-sub {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.2rem 1rem;
+    margin-top: 0.15rem;
+    font-size: 0.93rem;
+  }
+  .cv-entry-org {
+    color: var(--global-text-color);
+  }
+  .cv-entry-location {
+    font-size: 0.84rem;
+    color: var(--global-text-color-light);
+    white-space: nowrap;
+  }
+  .cv-entry-note {
+    margin-top: 0.15rem;
+    font-size: 0.88rem;
+    font-style: italic;
+    color: var(--global-text-color-light);
+  }
+  .cv-entry-authors {
+    margin-top: 0.2rem;
+    font-size: 0.9rem;
+  }
+  .cv-entry-summary {
+    margin: 0.35rem 0 0;
+    font-size: 0.93rem;
+  }
+  .cv-entry-items {
+    margin: 0.45rem 0 0;
+    padding-left: 1.2rem;
+    font-size: 0.93rem;
+    line-height: 1.55;
+  }
+  .cv-entry-items li {
+    margin-bottom: 0.2rem;
+  }
+  .cv-entry-items li:last-child {
+    margin-bottom: 0;
+  }
   .cv-skill-item {
     padding: 0.35rem 0;
     line-height: 1.55;

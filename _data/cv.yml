@@ -27,8 +27,8 @@ cv:
         studyType: B.S. in Physics
         date: Mar 2021 – Expected Aug 2027
         highlights:
-          - "GPA: 3.7 / 4.3"
-          - "Honors: Academic Excellence Award (Spring 2026)"
+          - "GPA: 3.8 / 4.3"
+          - "Honors: Academic Excellence Award (Jul 2026)"
           - "Relevant Coursework: Quantum Mechanics I/II, Electrodynamics I/II, Statistical Mechanics, Quantum Information, Linear Algebra"
 
     Research Experience:
@@ -57,8 +57,8 @@ cv:
           - "Awarded 1st place (Minister's Award) for a project on **Trotter simulation**."
 
       - title: Academic Excellence Award
-        awarder: Yonsei University (7th Semester)
-        date: Spring 2026
+        awarder: Yonsei University (Spring 2026, 7th Semester)
+        date: Jul 2026
 
     Leadership & Academic Activities:
       - institution: QIYA (Quantum Computing Society)

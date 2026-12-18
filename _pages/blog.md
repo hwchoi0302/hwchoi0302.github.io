@@ -16,7 +16,34 @@ pagination:
     after: 3
 ---
 
-<div class="post">
+<style type="text/css">
+  .blog-index .header-bar {
+    border-bottom: 1px solid var(--global-divider-color);
+    text-align: left;
+    padding: 0.75rem 0 1.4rem;
+    margin-bottom: 1.5rem;
+  }
+  .blog-index .header-bar h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--global-text-color);
+    margin-bottom: 0.45rem;
+  }
+  .blog-index .header-bar h2 {
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--global-text-color-light);
+    margin-bottom: 0;
+  }
+  .blog-index .post-list .post-meta {
+    margin-bottom: 0;
+    font-size: 0.875rem;
+    color: var(--global-text-color-light);
+  }
+</style>
+
+<div class="post blog-index">
 
 {% assign blog_name_size = site.blog_name | size %}
 {% assign blog_description_size = site.blog_description | size %}
@@ -35,32 +62,6 @@ pagination:
   </div>
 {% else %}
 
-  {% if site.display_tags and site.display_tags.size > 0 or site.display_categories and site.display_categories.size > 0 %}
-    <div class="tag-category-list">
-      <ul class="p-0 m-0">
-        {% for tag in site.display_tags %}
-          <li>
-            <i class="fa-solid fa-hashtag fa-sm"></i> <a href="{{ tag | slugify | prepend: '/blog/tag/' | relative_url }}">{{ tag }}</a>
-          </li>
-          {% unless forloop.last %}
-            <p>&bull;</p>
-          {% endunless %}
-        {% endfor %}
-        {% if site.display_categories.size > 0 and site.display_tags.size > 0 %}
-          <p>&bull;</p>
-        {% endif %}
-        {% for category in site.display_categories %}
-          <li>
-            <i class="fa-solid fa-tag fa-sm"></i> <a href="{{ category | slugify | prepend: '/blog/category/' | relative_url }}">{{ category }}</a>
-          </li>
-          {% unless forloop.last %}
-            <p>&bull;</p>
-          {% endunless %}
-        {% endfor %}
-      </ul>
-    </div>
-  {% endif %}
-
   <ul class="post-list">
     {% if page.pagination.enabled %}
       {% assign postlist = paginator.posts %}
@@ -69,9 +70,6 @@ pagination:
     {% endif %}
 
     {% for post in postlist %}
-      {% assign read_time = post.content | strip_html | number_of_words | divided_by: 180 | plus: 1 %}
-      {% assign year = post.date | date: '%Y' %}
-      {% assign tags = post.tags | join: '' %}
       {% assign card_image = post.cover | default: post.thumbnail %}
 
       <li>
@@ -82,24 +80,11 @@ pagination:
               <h3>
                 <a class="post-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
               </h3>
-              <p>{{ post.description }}</p>
+              {% if post.description %}
+                <p>{{ post.description }}</p>
+              {% endif %}
               <p class="post-meta">
-                {{ read_time }} min read &nbsp;&middot;&nbsp;
                 {{ post.date | date: '%B %d, %Y' }}
-              </p>
-              <p class="post-tags">
-                <a href="{{ year | prepend: '/blog/' | relative_url }}">
-                  <i class="fa-solid fa-calendar fa-sm"></i> {{ year }}
-                </a>
-                {% if tags != '' %}
-                  &nbsp;&middot;&nbsp;
-                  {% for tag in post.tags %}
-                    <a href="{{ tag | slugify | prepend: '/blog/tag/' | relative_url }}">
-                      <i class="fa-solid fa-hashtag fa-sm"></i> {{ tag }}
-                    </a>
-                    {% unless forloop.last %}&nbsp;{% endunless %}
-                  {% endfor %}
-                {% endif %}
               </p>
         {% if card_image %}
             </div>

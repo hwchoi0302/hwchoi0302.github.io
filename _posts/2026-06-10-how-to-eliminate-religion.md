@@ -1,11 +1,10 @@
 ---
 title: "종교를 없애는 방법"
-date: 2026-11-22 12:00:00 +0900
+date: 2026-06-10 12:00:00 +0900
 description: "종교의 소멸과 대체 이념: 현실의 맹목적 신앙"
 tags: [essay]
-# 상단 커버 이미지를 넣고 싶으면 assets/img/posts/religion/cover.jpg 추가 후 아래 주석을 해제하세요.
-# cover: assets/img/posts/religion/cover.jpg
-# cover_caption: "이미지 출처 또는 캡션"
+cover: assets/img/posts/how-to-eliminate-religion/cover.jpg
+cover_caption: "Claude Monet, Rouen Cathedral: The Portal (Sunlight), 1894 (Public Domain)"
 ---
 
 ## 들어가며: 이란 전쟁과 종교라는 이념의 무기화

@@ -6,31 +6,14 @@ layout: default
 {% assign categories = page.categories | join: '' %}
 {% assign url_beginning = page.url | slice: 0, 6 %}
 {% assign hero_image = page.cover | default: page.thumbnail %}
-{% assign read_time = content | strip_html | number_of_words | divided_by: 180 | plus: 1 %}
 
 <style type="text/css">
   .medium-post {
     max-width: 740px;
     margin: 0 auto;
   }
-  .medium-post .post-header {
-    margin-bottom: 1.75rem;
-  }
-  .medium-post .post-title {
-    font-size: clamp(1.9rem, 3.2vw, 2.5rem);
-    font-weight: 700;
-    line-height: 1.25;
-    letter-spacing: -0.02em;
-    margin-bottom: 0.75rem;
-  }
-  .medium-post .post-subtitle {
-    font-size: 1.15rem;
-    line-height: 1.5;
-    color: var(--global-text-color-light);
-    margin-bottom: 1rem;
-  }
   .medium-post .post-hero {
-    margin: 1.5rem 0 2.25rem;
+    margin: 0 0 1.85rem;
   }
   .medium-post .post-hero img {
     width: 100%;
@@ -40,10 +23,28 @@ layout: default
     display: block;
   }
   .medium-post .post-hero figcaption {
-    margin-top: 0.6rem;
+    margin-top: 0.55rem;
     text-align: center;
-    font-size: 0.875rem;
+    font-size: 0.85rem;
     color: var(--global-text-color-light);
+  }
+  .medium-post .post-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--global-divider-color);
+  }
+  .medium-post .post-title {
+    font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.7rem;
+  }
+  .medium-post .post-subtitle {
+    font-size: 1.12rem;
+    line-height: 1.5;
+    color: var(--global-text-color-light);
+    margin-bottom: 0.9rem;
   }
   .medium-post #markdown-content {
     font-size: 1.08rem;
@@ -95,55 +96,6 @@ layout: default
 {% endif %}
 
 <div class="post medium-post">
-  <header class="post-header">
-    <h1 class="post-title">{{ page.title }}</h1>
-    {% if page.description %}
-      <p class="post-subtitle">{{ page.description }}</p>
-    {% endif %}
-    <p class="post-meta">
-      {{ page.date | date: '%B %d, %Y' }}
-      &nbsp;&middot;&nbsp; {{ read_time }} min read
-      {% if page.author %}&nbsp;&middot;&nbsp; {{ page.author }}{% endif %}
-      {% assign last_date = page.last_modified_at | default: page.last_updated %}
-      {% if last_date %}&nbsp;&middot;&nbsp; Updated {{ last_date | date: '%B %d, %Y' }}{% endif %}
-      {% if page.meta %}&nbsp;&middot;&nbsp; {{ page.meta }}{% endif %}
-    </p>
-    <p class="post-tags">
-      {% if url_beginning == '/blog/' %}
-        <a href="{{ year | prepend: '/blog/' | relative_url }}"> <i class="fa-solid fa-calendar fa-sm"></i> {{ year }} </a>
-      {% else %}
-        <i class="fa-solid fa-calendar fa-sm"></i> {{ year }}
-      {% endif %}
-      {% if tags != '' %}
-        &nbsp; &middot; &nbsp;
-        {% for tag in page.tags %}
-          {% if url_beginning == '/blog/' %}
-            <a href="{{ tag | slugify | prepend: '/blog/tag/' | relative_url }}"> <i class="fa-solid fa-hashtag fa-sm"></i> {{ tag }}</a>
-          {% else %}
-            <i class="fa-solid fa-hashtag fa-sm"></i> {{ tag }}
-          {% endif %}
-          {% unless forloop.last %}
-            &nbsp;
-          {% endunless %}
-        {% endfor %}
-      {% endif %}
-
-      {% if categories != '' %}
-        &nbsp; &middot; &nbsp;
-        {% for category in page.categories %}
-          {% if url_beginning == '/blog/' %}
-            <a href="{{ category | slugify | prepend: '/blog/category/' | relative_url }}"> <i class="fa-solid fa-tag fa-sm"></i> {{ category -}}</a>
-          {% else %}
-            <i class="fa-solid fa-tag fa-sm"></i> {{ category }}
-          {% endif %}
-          {% unless forloop.last %}
-            &nbsp;
-          {% endunless %}
-        {% endfor %}
-      {% endif %}
-    </p>
-  </header>
-
   {% if hero_image %}
     <figure class="post-hero">
       <img src="{{ hero_image | relative_url }}" alt="{{ page.title | escape }}" data-zoomable loading="eager">
@@ -152,6 +104,56 @@ layout: default
       {% endif %}
     </figure>
   {% endif %}
+
+  <header class="post-header">
+    <h1 class="post-title">{{ page.title }}</h1>
+    {% if page.description %}
+      <p class="post-subtitle">{{ page.description }}</p>
+    {% endif %}
+    <p class="post-meta">
+      {{ page.date | date: '%B %d, %Y' }}
+      {% if page.author %}&nbsp;&middot;&nbsp; {{ page.author }}{% endif %}
+      {% assign last_date = page.last_modified_at | default: page.last_updated %}
+      {% if last_date %}&nbsp;&middot;&nbsp; Updated {{ last_date | date: '%B %d, %Y' }}{% endif %}
+      {% if page.meta %}&nbsp;&middot;&nbsp; {{ page.meta }}{% endif %}
+    </p>
+    {% if tags != '' or categories != '' %}
+      <p class="post-tags">
+        {% if url_beginning == '/blog/' %}
+          <a href="{{ year | prepend: '/blog/' | relative_url }}"> <i class="fa-solid fa-calendar fa-sm"></i> {{ year }} </a>
+        {% else %}
+          <i class="fa-solid fa-calendar fa-sm"></i> {{ year }}
+        {% endif %}
+        {% if tags != '' %}
+          &nbsp; &middot; &nbsp;
+          {% for tag in page.tags %}
+            {% if url_beginning == '/blog/' %}
+              <a href="{{ tag | slugify | prepend: '/blog/tag/' | relative_url }}"> <i class="fa-solid fa-hashtag fa-sm"></i> {{ tag }}</a>
+            {% else %}
+              <i class="fa-solid fa-hashtag fa-sm"></i> {{ tag }}
+            {% endif %}
+            {% unless forloop.last %}
+              &nbsp;
+            {% endunless %}
+          {% endfor %}
+        {% endif %}
+
+        {% if categories != '' %}
+          &nbsp; &middot; &nbsp;
+          {% for category in page.categories %}
+            {% if url_beginning == '/blog/' %}
+              <a href="{{ category | slugify | prepend: '/blog/category/' | relative_url }}"> <i class="fa-solid fa-tag fa-sm"></i> {{ category -}}</a>
+            {% else %}
+              <i class="fa-solid fa-tag fa-sm"></i> {{ category }}
+            {% endif %}
+            {% unless forloop.last %}
+              &nbsp;
+            {% endunless %}
+          {% endfor %}
+        {% endif %}
+      </p>
+    {% endif %}
+  </header>
 
   <article class="post-content">
     {% if page.toc and page.toc.beginning %}
@@ -169,7 +171,23 @@ layout: default
     {% include citation.liquid %}
   {% endif %}
 
-  <!-- Copyright & Citation Box (automatically shown on all blog posts) -->
+  {% if page.related_publications %}
+    <h2>References</h2>
+    <div class="publications">
+      {% bibliography --group_by none --cited_in_order %}
+    </div>
+  {% endif %}
+
+  <!-- Comments -->
+  {% if site.commentbox and site.commentbox.project_id and site.commentbox.project_id != '' %}
+    {% if page.comments != false %}
+      {% include commentbox.liquid %}
+    {% endif %}
+  {% elsif site.plugins contains 'al_comments' %}
+    {% include plugins/al_comments.liquid %}
+  {% endif %}
+
+  <!-- Copyright & Citation Box (below comments) -->
   {% assign cite_year = page.date | date: '%Y' %}
   {% assign cite_month = page.date | date: '%b' %}
   {% assign cite_date_full = page.date | date: '%Y, %B %d' %}
@@ -201,24 +219,10 @@ layout: default
     </details>
   </aside>
 
-  {% if page.related_publications %}
-    <h2>References</h2>
-    <div class="publications">
-      {% bibliography --group_by none --cited_in_order %}
-    </div>
-  {% endif %}
-
+  <!-- Related Posts ("Enjoy Reading This Article?", below comments) -->
   {% if site.related_blog_posts and site.related_blog_posts.enabled %}
     {% if page.related_posts == null or page.related_posts %}
       {% include related_posts.liquid %}
     {% endif %}
-  {% endif %}
-
-  {% if site.commentbox and site.commentbox.project_id and site.commentbox.project_id != '' %}
-    {% if page.comments != false %}
-      {% include commentbox.liquid %}
-    {% endif %}
-  {% elsif site.plugins contains 'al_comments' %}
-    {% include plugins/al_comments.liquid %}
   {% endif %}
 </div>
